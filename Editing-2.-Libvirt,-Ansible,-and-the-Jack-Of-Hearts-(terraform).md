@@ -3,12 +3,15 @@
 > _«All models are wrong, but some are useful»_ – George Box.
 
 
-I Del 1 gikk vi gjennom en slags oppskrift på en installasjon av k8s "rett på jernet", der "jernet" er en (slags) type 2 hypervisor (qemu). Det involverte en masse nettverkskonfigurasjon og andre greier på host-maskinen (ubuntu 24.04 server) som vi nå tar bort igjen, idet vi tar en titt på libvirt. Jeg håper alle andre kom uskadet fra den forrige øvelsen, selv klarte jeg ikke replikere det jeg hadde gjort uten å endre ting flere ganger.
+I Del 1 gikk vi gjennom en slags oppskrift på en installasjon av k8s "rett på jernet", der "jernet" er en (slags) type 2 hypervisor (qemu). Det involverte en masse nettverkskonfigurasjon og andre greier på host-maskinen (ubuntu 24.04 server) som vi nå tar bort igjen, idet vi tar en titt på libvirt. 
+
+Jeg håper alle andre kom uskadet fra den forrige øvelsen, selv klarte jeg ikke replikere det jeg hadde gjort uten å endre ting flere ganger.
+
 Målet denne gangen er ganske klart:
 * Et *deklarativt* oppsett, så langt det er mulig. Jeg stoler ikke på meg selv nok til å kunne kjøre kommandoer i rett rekkefølge.
 * Fordi det er deklarativt - Et Håp Om Gjenbruk (Det kunne vært navnet på de 3-4 siste Star-Wars-filmene. Mulig jeg bør varemerkeregistrere tittelen)
 
-Dette er forhåpentligvis sluttresultatet av denne **øvelsen**:
+Dette er forhåpentligvis sluttresultatet av denne litt virrete reisen i libvirrt:
 ![Hic Sunt Draconas (temp)](https://www.nystedt.no/assets/libvirt-abstraction.jpg)
 Med andre ord - vi skal ikke forholde oss til *noe* på host-maskinen - bare **libvirt**.
 
