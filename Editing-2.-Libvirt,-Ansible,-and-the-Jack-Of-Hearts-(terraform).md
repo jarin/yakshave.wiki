@@ -9,20 +9,21 @@ Jeg håper alle andre kom uskadet fra den forrige øvelsen, selv klarte jeg ikke
 
 Målet denne gangen er ganske klart:
 * Et *deklarativt* oppsett, så langt det er mulig. Jeg stoler ikke på meg selv nok til å kunne kjøre kommandoer i rett rekkefølge.
-* Fordi det er deklarativt - Et Håp Om Gjenbruk (Det kunne vært navnet på de 3-4 siste Star-Wars-filmene. Mulig jeg bør varemerkeregistrere tittelen)
+* Fordi det er deklarativt - Et Håp Om Gjenbruk™
 
 Dette er forhåpentligvis sluttresultatet av denne litt virrete reisen i libvirrt:
 ![Hic Sunt Draconas (temp)](https://www.nystedt.no/assets/libvirt-abstraction.jpg)
 Med andre ord - vi skal ikke forholde oss til *noe* på host-maskinen - bare **libvirt**.
 
-Men skal vi få til det, så må vi først forholde oss til host-maskinen (fra nå sier jeg **`kringle`** istedenfor host-maskinen):
+Men skal vi få til det, så må vi først forholde oss til host-maskinen 
+(fra nå sier jeg **`kringle`** istedenfor host-maskinen):
 ## [Hic sunt dracones](https://en.wikipedia.org/wiki/Here_be_dragons)
 ### Reset
 >[!tip] Motivasjonssitat
 >"Wax on, wax off" - Mr. Myagi
 
 
-Hvis du ikke vil reinstallere serveren du jobber på , så må vi rydde litt opp.
+Hvis du ikke vil reinstallere serveren du jobber på - eller `kringle` om du vil , så må vi rydde litt opp.
 
 Sett opp den opprinnelige konfigurasjonen i 01-netcfg.yaml (du tok vare på den, ikke sant?):
 ```
@@ -48,7 +49,7 @@ systemctl status tap-interfaces
 
 ```
 
-Nye ting (hvis du har reinstallert - begynn her):
+Nye ting (hvis du har reinstallert eller hoppet over den nokså ubrukelige del 1 - begynn her):
 
 ```
 sudo apt update && sudo apt install -y qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager 
@@ -60,7 +61,8 @@ newgrp kvm
 
 ### Libvirt-oppsett 
 Du kommer til å trenge en ny mappe med konfig (Det er mye konfig):
-`take ~/yakshave` (take finnes i `zsh`/`oh-my-zsh` , og kan mer enn `mkdir <dir> && cd <dir>` - finn ut selv med `which take`)
+
+`take ~/yakshave` (take finnes i `zsh`/`oh-my-zsh`, men er det samme som `mkdir -p <dir> && cd <dir>` ellerno)
 
 Ok. Vi trenger et nettverk for vm'ene (vi begynner med å slette default-nettet i tilfelle det finnes og har tatt hevd på `virbr0` allerede):
 
@@ -85,7 +87,8 @@ EOF
 
 ([HERE-documents i bash](https://www.howtogeek.com/719058/how-to-use-here-documents-in-bash-on-linux/)  er en fantastisk oppfinnelse, men jeg kan ikke gå alle skrittene for deg...)
 
-[**libvirt** lager nettverks-interfacet](https://wiki.libvirt.org/VirtualNetworking.html) `virbr0`, og her setter vi opp et `yakshave`-nettverk, tilsvarende det som ble konfigurert i forrige post. DHCP betyr selvsagt at de virtuelle maskinene blir tildelt en (intern) ip-addresse av libvirt, som er greit nok i dette eksemplet.
+[**libvirt** lager nettverks-interfacet](https://wiki.libvirt.org/VirtualNetworking.html) `virbr0`, 
+og her setter vi opp et `yakshave`-nettverk, tilsvarende det som ble konfigurert i forrige post. DHCP betyr selvsagt at de virtuelle maskinene blir tildelt en (intern) ip-addresse av libvirt, som er greit nok i dette eksemplet.
 
 etterfulgt av
 `sudo virsh net-define yakshave-network.xml`
@@ -96,10 +99,13 @@ sudo virsh net-start yakshave
 sudo virsh net-autostart yakshave 
 sudo virsh net-list --all # Should show "active"
 ```
-Noen har laget verdens lengste cheat-sheet for virsh [her](https://computingforgeeks.com/virsh-commands-cheatsheet/). (19 A4-sider med utskrift)
+Noen har laget verdens lengste cheat-sheet for virsh [her](https://computingforgeeks.com/virsh-commands-cheatsheet/). 
+(19 A4-sider med utskrift, eller ca. 5.5 meter)
  
 ### VM-konfig - xml hell
+
 libvirt styres av xml-filer, her er ekvivalenten til qemu-kommandolinjeparameterene for control/worker-nodene:
+
 ```xml
 <!-- k8s-control.xml -->
 <domain type='kvm'>  
@@ -139,8 +145,8 @@ libvirt styres av xml-filer, her er ekvivalenten til qemu-kommandolinjeparameter
     <console type='pty'><target type='serial' port='0'/></console>
   </devices>
 </domain>
-
 ```
+
 ```xml
 <!-- k8s-worker-01.xml -->
 <domain type='kvm'>
@@ -181,15 +187,17 @@ libvirt styres av xml-filer, her er ekvivalenten til qemu-kommandolinjeparameter
   </devices>
 </domain>
 ```
-For de som har lest xml før så er dette grei skuring. Et `domain` i libvirt er en vm + konfigurasjon + alt rundt. Her brukes `kvm` som domain-type, som betyr at vi forhåpentligvis får hardware-akselerasjon på vm'ene. Dette tilsvarer hundrevis av qemu-parametre. libvirt støtter en rekke [hypervisors](https://libvirt.org/drivers.html), og vi kan (nesten) abstrahere bort hele det underliggende systemet.
+
+For de som har lest xml før så er dette grei skuring. Et `domain` i libvirt er en vm + konfigurasjon + alt rundt. 
+Her brukes `kvm` som domain-type, som betyr at vi forhåpentligvis får hardware-akselerasjon på vm'ene. Libvirt støtter en rekke [hypervisors](https://libvirt.org/drivers.html), og vi kan (nesten) abstrahere bort hele det underliggende systemet.
 
 Legg merke til at imagene er flyttet til /images og nå eies av libvirt-qemu:kvm 
 (`chown libvirt-qemu:kvm /images && sudo chown libvirt-qemu:kvm /images/* && sudo chmod u+rwx /images -R`)
+
 ```
 -rwx------  1 libvirt-qemu kvm  2444427264 Apr 30 09:37 noble-master.img
 ```
-
-https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+Imaget hentes fremdeles fra https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
 
 Nettverksoppsettet blir nå håndtert av virsh-magi, så du kan med fordel fjerne network-config fra seed.img vm'ene. 
  
@@ -199,6 +207,7 @@ sudo virsh define `pwd`/k8s-worker-01.xml
 sudo virsh start  k8s-control 
 sudo virsh start  k8s-worker-01 
 ```
+
 for å finne ipaddressen til worker kan du bruke ` sudo virsh domifaddr k8s-worker-01`, som av en eller annen fjollete grunn ikke støtter json output så det hadde vært enkelt å automatisere en ssh-kommando, men du kan følge tipset:
 >[!tips]
 >Hvis du vil resolve vm-navnene for å kjøre `ssh k8s-control` så kan du installere `libnss-libvirt` og endre hosts-linjen på hosten i `/etc/nsswitch.conf` til 
@@ -211,7 +220,10 @@ for å finne ipaddressen til worker kan du bruke ` sudo virsh domifaddr k8s-work
  worker:  sudo k8s join-cluster <token>
 ```
 
-En manuell installasjon av k8s control-plan og worker-node tyder på at man faktisk ikke *trenger* den manuelle håndteringen av cilium (som AI forklarte langt og lenge var kjempenødvendig for at noe skulle virke i forrige del) - noe som gjør installasjonen av dette litt mindre knotete. 
+En manuell installasjon av k8s control-plan og worker-node tyder på at man faktisk ikke *trenger* 
+den manuelle håndteringen av cilium 
+(som AI forklarte langt og lenge var kjempenødvendig for at noe skulle virke i forrige del) - 
+noe som gjør installasjonen av dette litt mindre knotete. 
 Denne viser iallfall at alt ser bra ut i kube-system:
 ```
 k logs daemonset/cilium -n kube-system --all-containers=true
@@ -221,6 +233,7 @@ Det er noen par tydelige fordeler med `libvirt`:
 * Konfigurasjonen er mer `deklarativ` - vm'ene settes opp med xml-filer
 * `virsh` starter og stopper nodene uten at man trenger konsoller kjørende i tmux ellerno - så alt er enklere å automatisere
 * Nesten alt av nettverkskonfigurasjon blir gjort automatisk av `libvirt`, du trenger bare en linje i `/etc/nsswitch.conf` for å gjøre ting lettere å få tak i.
+
 ## Intermezzo
 ### Men, hva er egentlig [cilium](https://cilium.io/), som jeg maser om hele tiden?
 Det fine med opensource-kode er at man enkelt kan kose seg med å lese koden og finne det ut.
@@ -270,6 +283,7 @@ Før vi begynner med dette må en del ting på plass på `kringle`:
 En fordel er at vi ikke trenger styre så mye med cloud-init - terraform gjør det meste for oss.
 
 Men **nå** begynner jeg å bli kraftig lei av å konfigurere host-vm'en med **greier**[^5] manuelt for å få ting til å kjøre automatisk. Velkommen til **ansible**.
+
 ### Ansible
 (Omtrent her har jeg reinstallert maskinen for å begynne på nytt. Du trenger ikke hvis du vil leve farlig. Jeg er fristet til å lage en cloudinit-cd av serveren nå)
 Ansible er et provisjoneringssystem skrevet i `python`, så for å få ansible til å virke stabilt over tid [uten å få magesår](https://duckduckgo.com/?hps=1&q=python+environment+nightmare&atb=v343-1&ia=web) så må håndteringen av python-installasjonen *abstraheres* bort. Du kan selvsagt prøve uten, men vil sannsynligvis etter en stund, og etter en del inntak av nyco fruktsalt, forstå hvorfor dette var en god idé.
@@ -282,9 +296,8 @@ Nå har vi imidlertid lært noe, så nå vil vi ha *alt* så deklarativt som mul
 * Vi installerer [mise-en-place](https://mise.jdx.dev)
 
 * Vi kjører `apt install pkgconfig libvirt-dev gcc python-3.12-dev`
-* Vi slipper visst aldri unna manuell konfigurasjon!
-* 
-> Flere av disse pakkene var ikke nødvendige sist gang jeg prøvde denne oppskriften. De av dere som forventer at datamaskiner er deterministiske burde være lettere overrasket nå.
+
+> Flere av disse pakkene var ikke nødvendige sist gang jeg prøvde denne oppskriften. De av dere som forventer at datamaskiner er deterministiske burde være lettere overrasket nå. Uansett låste jeg pythonversjonen på 3.12.
 
 
 vi lager denne `.mise.toml i en eller mappe`:
@@ -308,7 +321,8 @@ Du bør legge til en linje i /etc/sudoers så ansible ikke trenger passord for �
 kjør `sudo visudo` og legg til
 `brukernavn ALL=(ALL) NOPASSWD: ALL`
 
-Ansible er altså ikke i xml-hell, men holder til i en *yaml-dal*:
+Ansible er altså ikke xml-hell, men holder til i en *YAML-dal*:
+
  ![yaml-dal, en U-dal med fraktur.U-daler er kjennetegnet ved en ganske jevn avrundet dalbunn, med bratte fjellsider opp til et fjellplatå på begge sider. Slike daler er dannet ved at en utløper fra en isbre - en brearm - har seget over terrenget over svært lang tid. Stein og sand fryser fast under breen, og når breen beveger på seg, virker steinene som et grovt sandpapir som «pusser» dalen i fasong.](https://www.nystedt.no/assets/yaml-dal.jpg)
 
 `provision-host.yml`:
