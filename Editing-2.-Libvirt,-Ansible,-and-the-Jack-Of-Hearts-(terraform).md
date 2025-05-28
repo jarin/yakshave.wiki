@@ -1125,7 +1125,8 @@ Er vi nå ferdige med alle abstraksjonene og lagene med kompleks konfigurasjon s
 
 
 Bare tulla.
-https://github.com/jarin/yakshave-libvirt
+
+[YAKSHAVE-LIBVIRT](https://github.com/jarin/yakshave-libvirt)
 
 
 [^1]: Det vil si: aldri (men koden jeg lastet ned i 2015 med samme formål ligger der fremdeles, i "skammens mappe", som jeg kaller `$HOME/src`)
