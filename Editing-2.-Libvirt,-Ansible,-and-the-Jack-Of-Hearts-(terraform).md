@@ -1129,6 +1129,7 @@ Bare tulla.
 [YAKSHAVE-LIBVIRT](https://github.com/jarin/yakshave-libvirt)
 
 
+### Fotnoter (ish)
 [^1]: Det vil si: aldri (men koden jeg lastet ned i 2015 med samme formål ligger der fremdeles, i "skammens mappe", som jeg kaller `$HOME/src`)
 
 [^2]: Hvordan klarer de egentlig å holde orden på dette uten å bruke Confluence?
