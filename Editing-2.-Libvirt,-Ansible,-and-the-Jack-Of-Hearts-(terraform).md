@@ -13,6 +13,7 @@ Målet denne gangen er ganske klart:
 
 Dette er forhåpentligvis sluttresultatet av denne litt virrete reisen i libvirrt:
 ![Hic Sunt Draconas (temp)](https://www.nystedt.no/assets/libvirt-abstraction.jpg)
+
 Med andre ord - vi skal ikke forholde oss til *noe* på host-maskinen - bare **libvirt**.
 
 Men skal vi få til det, så må vi først forholde oss til host-maskinen 
