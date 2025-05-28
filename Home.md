@@ -8,4 +8,5 @@ https://github.com/jarin/yakshave-terraform
 https://github.com/jarin/yakshave-hetzner
 
 ## Ekte yakshave
-https://github.com/jarin/cgame - https://seahorse-app-r6jha.ondigitalocean.app/ (Når denne går viralt, så kan jeg pensjonere meg)
+### threejs vibe coding
+https://github.com/jarin/cgame -  https://seahorse-app-r6jha.ondigitalocean.app/ 
