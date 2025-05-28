@@ -1,5 +1,5 @@
 
-> Motivasjonssitat
+>[!note] Motivasjonssitat
 > _«All models are wrong, but some are useful»_ – George Box.
 
 
