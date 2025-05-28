@@ -260,7 +260,7 @@ Terraform er en deklarativt[^4] konfigurasjonsstyringssystem, som heldigvis stø
 
 (Jeg hadde et sitat om kart og terreng i forrige del, men tenkte egentlig ikke på at terraform faktisk lager terrenget fra kartet før akkurat nå. Alt henger sammen med alt, som Churchill ikke sa.
 
-Før vi begynner med dette må en del ting på plass på host-maskinen:
+Før vi begynner med dette må en del ting på plass på `kringle`:
 * nsswitch.conf - med endringene over, inkl installering av nss-libvirt
 * mappen /var/lib/libvirt/images må opprettes, eid av libvirt_qemu:kvm
 * apparmor-konfigen må endres så libvirt/virsh kan lese mappen over. For sikkerhets skyld. Har fått feil på dette, men ikke repeterbart. 
@@ -771,7 +771,7 @@ Jeg kunne prøvd å finne ut hva som foregår, men det *virker* med *mindre* kon
 ## WTF?
 Poenget her er altså at konfigurasjonen nå har blitt (mer) **deklarativ**. Vi er mer interessert i hva tilstanden skal være enn hva som skal til for få tilstanden til å bli det vi ønsker. Det likner egentlig litt på noen av prinsippene rundt [funksjonell programmering og immutable data](https://www.theserverside.com/tip/Understanding-the-principles-of-functional-programming). Bare litt - det er tross alt også en slags modell. 
 
-Det er fremdeles litt irriterende at det er litt fikling som må til for å få dette deklarativt. Men skal alt automatiseres her så må jeg lage en cloud-init for host-maskinen også, noe som ikke skjer før jeg blir skikkelig gretten.
+Det er fremdeles litt irriterende at det er litt fikling som må til for å få dette deklarativt. Men skal alt automatiseres her så må jeg lage en cloud-init for `kringle` også, noe som ikke skjer før jeg blir skikkelig gretten.
 # Kubernetes!
 Nå er det på tide å **bruke** det vi har lagd. Først trenger vi konfigen fra kubernetes-clusteret
 
@@ -960,7 +960,7 @@ Siden jeg har bedt om 5 replikas , så vil den sørge for at det er 5 podder, s�
 Appen er tilgjengelig på k8s-control:
 curl http://localhost:30081/
 funker. 
-Men på host-maskinen fungerer ikke `curl http://k8s-control:30081` ??
+Men på `kringle` fungerer ikke `curl http://k8s-control:30081` ??
 ... 
 Jeg siterer meg selv tidligere:
 > (Portene som åpnes her er en oppsummering fra en LLM, men dokumentasjonen [sier noe annet.](https://kubernetes.io/docs/reference/networking/ports-and-protocols/) . Kommer sikkert til å bli et problem senere)
@@ -1062,7 +1062,7 @@ Hva mangler?
 * Sikkerhet. Sertifikathåndtering, kryptering, brukertilgang, sikring av repository. You name it. We don't have it. Det blir mye mer av dette i neste del, med skygreier.
 * Det hadde kanskje vært lurt å gjøre det vanskeligere å kjøre clusteret i senk.
 * En pipeline for å sette opp miljøer i ekte "Infrastructure as Code"-stil.
-* Fremdeles må ting gjøres manuelt. Det er fristende lage en full cloud-init/ansible-konfig for host-maskinen.
+* Fremdeles må ting gjøres manuelt. Det er fristende lage en full cloud-init/ansible-konfig for `kringle`.
 * Man kan si mye om `journalctl -f`  - men saklig logging/observability er det ikke.
 * Dette er fremdeles en løsning med "single point of failure." (Målet er altså no points of failure, ikke multiple - selv om det er et vanlig problem i microservice-land.)
 * Det hadde vært kjekt med et fornuftig DNS-oppsett. Og et fornuftig opplegg for å sette opp trafikk/tilgang utenfra. Dette blir litt viktig i skyen.
