@@ -1,6 +1,6 @@
 # oversikt
 
-## Cloud og virtualisering
+## Virtualisering , cloud , og data og sånn
 https://github.com/jarin/qemu-pain
 
 https://github.com/jarin/yakshave-terraform
