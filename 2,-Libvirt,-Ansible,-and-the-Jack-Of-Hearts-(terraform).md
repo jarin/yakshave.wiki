@@ -324,9 +324,9 @@ kjør `sudo visudo` og legg til
 
 Ansible er altså ikke xml-hell, men holder til i en *YAML-dal*:
 
- ![yaml-dal, en U-dal med fraktur.U-daler er kjennetegnet ved en ganske jevn avrundet dalbunn, med bratte fjellsider opp til et fjellplatå på begge sider. Slike daler er dannet ved at en utløper fra en isbre - en brearm - har seget over terrenget over svært lang tid. Stein og sand fryser fast under breen, og når breen beveger på seg, virker steinene som et grovt sandpapir som «pusser» dalen i fasong.](https://www.nystedt.no/assets/yaml-dal.jpg)
+ 
 
-<img src="https://www.nystedt.no/assets/yaml-dal.jpg" alt="placeholder" width="512">
+<img src="https://www.nystedt.no/assets/yaml-dal.jpg" alt="yaml-dal, en U-dal med fraktur.U-daler er kjennetegnet ved en ganske jevn avrundet dalbunn, med bratte fjellsider opp til et fjellplatå på begge sider. Slike daler er dannet ved at en utløper fra en isbre - en brearm - har seget over terrenget over svært lang tid. Stein og sand fryser fast under breen, og når breen beveger på seg, virker steinene som et grovt sandpapir som «pusser» dalen i fasong." width="513">
 
 `provision-host.yml`:
 ```- name: Configure KVM host for Terraform compatibility
